@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Masuk — Aplikasiku</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eef2f1;
+        --bg-accent: #d9e8e2;
+        --card: #ffffff;
+        --ink: #14201c;
+        --muted: #5b6b66;
+        --line: #dce5e1;
+        --brand: #0c6b58;
+        --brand-ink: #ffffff;
+        --brand-hover: #095544;
+        --google-bg: #ffffff;
+        --google-line: #c9d4d0;
+        --google-hover: #f2f7f5;
+        --danger-bg: #fdf0ee;
+        --danger-ink: #9c2b1d;
+        --danger-line: #f3c6bf;
+        --ok-bg: #e7f4ee;
+        --ok-ink: #0c5c47;
+        --ok-line: #bfe0d2;
+        --shadow: 0 24px 60px rgba(16, 48, 40, 0.14), 0 2px 8px rgba(16, 48, 40, 0.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1513;
+          --bg-accent: #16302a;
+          --card: #16211e;
+          --ink: #eef5f2;
+          --muted: #a3b5af;
+          --line: #273a35;
+          --brand: #2ea88a;
+          --brand-ink: #06231b;
+          --brand-hover: #3dbb9b;
+          --google-bg: #1c2a26;
+          --google-line: #385048;
+          --google-hover: #22352f;
+          --danger-bg: #3a1d19;
+          --danger-ink: #ffb4a6;
+          --danger-line: #6b332b;
+          --ok-bg: #143129;
+          --ok-ink: #8fe3c6;
+          --ok-line: #245144;
+          --shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        min-height: 100dvh;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(560px 380px at 85% -60px, var(--bg-accent), transparent 70%),
+          radial-gradient(480px 340px at -80px 105%, var(--bg-accent), transparent 70%),
+          var(--bg);
+        display: grid;
+        place-items: center;
+        padding: 24px 16px;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px), 24px);
+      }
+
+      .card {
+        width: 100%;
+        max-width: 420px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        padding: 40px 32px 32px;
+        text-align: center;
+      }
+      @media (max-width: 420px) {
+        .card { padding: 32px 22px 26px; border-radius: 20px; }
+      }
+
+      .mark {
+        width: 56px;
+        height: 56px;
+        margin: 0 auto 18px;
+        border-radius: 16px;
+        background: var(--brand);
+        color: var(--brand-ink);
+        display: grid;
+        place-items: center;
+        font-size: 28px;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .subtitle {
+        margin: 0 auto 28px;
+        max-width: 32ch;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.55;
+      }
+
+      .btn {
+        appearance: none;
+        width: 100%;
+        min-height: 52px;
+        border-radius: 14px;
+        font: inherit;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 12px 20px;
+        transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      }
+      .btn:focus-visible {
+        outline: 3px solid var(--brand);
+        outline-offset: 2px;
+      }
+      .btn:disabled { opacity: 0.6; cursor: wait; }
+
+      .btn-google {
+        background: var(--google-bg);
+        color: var(--ink);
+        border: 1.5px solid var(--google-line);
+      }
+      .btn-google:hover:not(:disabled) { background: var(--google-hover); }
+      .btn-google svg { flex: none; }
+
+      .btn-out {
+        background: transparent;
+        color: var(--ink);
+        border: 1.5px solid var(--google-line);
+      }
+      .btn-out:hover:not(:disabled) { background: var(--google-hover); }
+
+      .status {
+        margin: 18px 0 0;
+        padding: 12px 14px;
+        border-radius: 12px;
+        font-size: 14px;
+        line-height: 1.5;
+        text-align: left;
+        display: none;
+      }
+      .status.show { display: block; }
+      .status.error {
+        background: var(--danger-bg);
+        color: var(--danger-ink);
+        border: 1px solid var(--danger-line);
+      }
+      .status.ok {
+        background: var(--ok-bg);
+        color: var(--ok-ink);
+        border: 1px solid var(--ok-line);
+      }
+      .status.info {
+        background: var(--google-hover);
+        color: var(--muted);
+        border: 1px solid var(--line);
+        text-align: center;
+      }
+
+      .spinner {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        border-radius: 50%;
+        border: 2.5px solid var(--google-line);
+        border-top-color: var(--brand);
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) {
+        .spinner { animation-duration: 2s; }
+        .btn { transition: none; }
+      }
+
+      .user { display: none; }
+      .user.show { display: block; }
+      .avatar {
+        width: 72px;
+        height: 72px;
+        margin: 4px auto 14px;
+        border-radius: 50%;
+        object-fit: cover;
+        display: block;
+        background: var(--bg-accent);
+      }
+      .avatar-fallback {
+        width: 72px;
+        height: 72px;
+        margin: 4px auto 14px;
+        border-radius: 50%;
+        background: var(--brand);
+        color: var(--brand-ink);
+        display: grid;
+        place-items: center;
+        font-size: 28px;
+        font-weight: 800;
+      }
+      .user-name {
+        margin: 0 0 2px;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        overflow-wrap: anywhere;
+      }
+      .user-email {
+        margin: 0 0 24px;
+        color: var(--muted);
+        font-size: 15px;
+        overflow-wrap: anywhere;
+      }
+
+      .note {
+        margin: 22px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="mark" aria-hidden="true">A</div>
+      <h1 id="heading">Selamat datang di Aplikasiku</h1>
+      <p class="subtitle" id="subtitle">Masuk dengan akun Google kamu untuk melanjutkan.</p>
+
+      <!-- Belum masuk -->
+      <div id="view-login">
+        <button class="btn btn-google" id="btn-login" type="button" disabled>
+          <span class="spinner" id="login-spinner" aria-hidden="true"></span>
+          <svg id="google-icon" width="20" height="20" viewBox="0 0 48 48" aria-hidden="true" hidden>
+            <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/>
+            <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+            <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+            <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/>
+          </svg>
+          <span id="btn-login-label">Memeriksa sesi…</span>
+        </button>
+      </div>
+
+      <!-- Sudah masuk -->
+      <div id="view-user" class="user">
+        <img class="avatar" id="user-avatar" alt="" hidden />
+        <div class="avatar-fallback" id="user-initial" aria-hidden="true" hidden>A</div>
+        <p class="user-name" id="user-name"></p>
+        <p class="user-email" id="user-email"></p>
+        <button class="btn btn-out" id="btn-logout" type="button">Keluar</button>
+      </div>
+
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <p class="note" id="note">Kamu akan diarahkan ke Google untuk memilih akun, lalu kembali ke halaman ini.</p>
+    </main>
+
+    <script>
+      (function () {
+        var SUPABASE_URL = "https://iatamlmfpybadaztcnlf.supabase.co";
+        var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_wm5I7sH-UdZMmA0OSj4LdA_8i-T8TMe";
+        var STORAGE_KEY = "aplikasiku-session";
+
+        var heading = document.getElementById("heading");
+        var subtitle = document.getElementById("subtitle");
+        var viewLogin = document.getElementById("view-login");
+        var viewUser = document.getElementById("view-user");
+        var btnLogin = document.getElementById("btn-login");
+        var btnLoginLabel = document.getElementById("btn-login-label");
+        var loginSpinner = document.getElementById("login-spinner");
+        var googleIcon = document.getElementById("google-icon");
+        var btnLogout = document.getElementById("btn-logout");
+        var statusEl = document.getElementById("status");
+        var note = document.getElementById("note");
+        var avatarImg = document.getElementById("user-avatar");
+        var avatarFallback = document.getElementById("user-initial");
+        var userName = document.getElementById("user-name");
+        var userEmail = document.getElementById("user-email");
+
+        function setStatus(kind, message) {
+          if (!message) {
+            statusEl.className = "status";
+            statusEl.textContent = "";
+            return;
+          }
+          statusEl.className = "status show " + kind;
+          statusEl.textContent = message;
+        }
+
+        function setLoginReady() {
+          btnLogin.disabled = false;
+          loginSpinner.hidden = true;
+          googleIcon.hidden = false;
+          btnLoginLabel.textContent = "Masuk dengan Google";
+        }
+
+        function setLoginBusy(label) {
+          btnLogin.disabled = true;
+          loginSpinner.hidden = false;
+          googleIcon.hidden = true;
+          btnLoginLabel.textContent = label;
+        }
+
+        function showLoggedOut() {
+          viewUser.classList.remove("show");
+          viewLogin.hidden = false;
+          note.hidden = false;
+          heading.textContent = "Selamat datang di Aplikasiku";
+          subtitle.textContent = "Masuk dengan akun Google kamu untuk melanjutkan.";
+          setLoginReady();
+        }
+
+        function showLoggedIn(user) {
+          var meta = user.user_metadata || {};
+          var name = meta.full_name || meta.name || "";
+          var email = user.email || "";
+          var avatar = meta.avatar_url || meta.picture || "";
+
+          viewLogin.hidden = true;
+          viewUser.classList.add("show");
+          note.hidden = true;
+          heading.textContent = "Kamu sudah masuk";
+          subtitle.textContent = "Sesi Google kamu aktif di Aplikasiku.";
+
+          userName.textContent = name || email || "Pengguna Aplikasiku";
+          userEmail.textContent = name && email ? email : "";
+          userEmail.hidden = !(name && email);
+
+          if (avatar) {
+            avatarImg.src = avatar;
+            avatarImg.alt = "Foto profil " + (name || email);
+            avatarImg.hidden = false;
+            avatarFallback.hidden = true;
+            avatarImg.onerror = function () {
+              avatarImg.hidden = true;
+              avatarFallback.hidden = false;
+            };
+          } else {
+            avatarImg.hidden = true;
+            avatarFallback.hidden = false;
+          }
+          var initialSource = (name || email || "A").trim();
+          avatarFallback.textContent = initialSource.charAt(0).toUpperCase() || "A";
+          btnLogout.disabled = false;
+          btnLogout.textContent = "Keluar";
+        }
+
+        // --- Sesi lokal ---
+        function saveSession(session) {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+          } catch (e) { /* penyimpanan tidak tersedia */ }
+        }
+
+        function loadSession() {
+          try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            var parsed = raw ? JSON.parse(raw) : null;
+            return parsed && parsed.access_token ? parsed : null;
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function clearSession() {
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch (e) { /* abaikan */ }
+        }
+
+        // --- Panggilan API Auth ---
+        function authHeaders(accessToken) {
+          var headers = { apikey: SUPABASE_PUBLISHABLE_KEY };
+          if (accessToken) headers["Authorization"] = "Bearer " + accessToken;
+          return headers;
+        }
+
+        function httpError(res) {
+          var err = new Error("HTTP " + res.status);
+          err.status = res.status;
+          return err;
+        }
+
+        function fetchUser(accessToken) {
+          return fetch(SUPABASE_URL + "/auth/v1/user", {
+            headers: authHeaders(accessToken),
+          }).then(function (res) {
+            if (!res.ok) throw httpError(res);
+            return res.json();
+          });
+        }
+
+        function refreshSession(session) {
+          return fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
+            method: "POST",
+            headers: {
+              apikey: SUPABASE_PUBLISHABLE_KEY,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ refresh_token: session.refresh_token }),
+          })
+            .then(function (res) {
+              if (!res.ok) throw httpError(res);
+              return res.json();
+            })
+            .then(function (data) {
+              var next = {
+                access_token: data.access_token,
+                refresh_token: data.refresh_token || session.refresh_token,
+                expires_at: Date.now() + (data.expires_in || 3600) * 1000,
+              };
+              saveSession(next);
+              return next;
+            });
+        }
+
+        // Mengembalikan sesi yang masih berlaku, atau null bila tidak ada/gagal diperbarui.
+        function ensureSession() {
+          var session = loadSession();
+          if (!session) return Promise.resolve(null);
+          if (session.expires_at && session.expires_at > Date.now() + 30000) {
+            return Promise.resolve(session);
+          }
+          if (!session.refresh_token) {
+            clearSession();
+            return Promise.resolve(null);
+          }
+          return refreshSession(session).catch(function () {
+            clearSession();
+            return null;
+          });
+        }
+
+        // Membersihkan token/error dari URL agar tidak tertinggal di bilah alamat.
+        function cleanUrl() {
+          try {
+            var query = new URLSearchParams(window.location.search);
+            query.delete("error");
+            query.delete("error_code");
+            query.delete("error_description");
+            var search = query.toString();
+            history.replaceState(
+              null,
+              "",
+              window.location.pathname + (search ? "?" + search : "")
+            );
+          } catch (e) { /* abaikan */ }
+        }
+
+        function handleProfileError(err) {
+          showLoggedOut();
+          if (err && (err.status === 401 || err.status === 403)) {
+            clearSession();
+            setStatus("error", "Sesi kamu sudah berakhir. Silakan masuk lagi.");
+          } else {
+            setStatus(
+              "error",
+              "Gagal memeriksa sesi login. Periksa koneksi internet kamu, lalu muat ulang halaman ini."
+            );
+          }
+        }
+
+        btnLogin.addEventListener("click", function () {
+          setStatus(null);
+          setLoginBusy("Mengarahkan ke Google…");
+          var redirectTo = window.location.origin + window.location.pathname;
+          window.location.href =
+            SUPABASE_URL +
+            "/auth/v1/authorize?provider=google&redirect_to=" +
+            encodeURIComponent(redirectTo);
+        });
+
+        btnLogout.addEventListener("click", function () {
+          setStatus(null);
+          btnLogout.disabled = true;
+          btnLogout.textContent = "Keluar…";
+          var session = loadSession();
+          function done() {
+            clearSession();
+            showLoggedOut();
+            setStatus("ok", "Kamu sudah keluar. Sampai jumpa lagi!");
+          }
+          if (!session) {
+            done();
+            return;
+          }
+          fetch(SUPABASE_URL + "/auth/v1/logout", {
+            method: "POST",
+            headers: authHeaders(session.access_token),
+          })
+            .then(done)
+            .catch(done);
+        });
+
+        // --- Inisialisasi ---
+        var hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+        var query = new URLSearchParams(window.location.search);
+        var urlError =
+          hash.get("error_description") ||
+          query.get("error_description") ||
+          hash.get("error") ||
+          query.get("error");
+
+        if (hash.get("access_token")) {
+          // Baru kembali dari Google: simpan sesi, bersihkan URL, ambil profil.
+          var fresh = {
+            access_token: hash.get("access_token"),
+            refresh_token: hash.get("refresh_token") || "",
+            expires_at:
+              Date.now() + (parseInt(hash.get("expires_in"), 10) || 3600) * 1000,
+          };
+          saveSession(fresh);
+          cleanUrl();
+          setLoginBusy("Memeriksa sesi…");
+          fetchUser(fresh.access_token)
+            .then(function (user) {
+              showLoggedIn(user);
+              setStatus("ok", "Login berhasil. Selamat datang kembali!");
+            })
+            .catch(handleProfileError);
+        } else if (urlError) {
+          cleanUrl();
+          showLoggedOut();
+          setStatus(
+            "error",
+            "Login Google tidak berhasil: " +
+              urlError.replace(/\+/g, " ") +
+              ". Silakan coba lagi."
+          );
+        } else if (loadSession()) {
+          setLoginBusy("Memeriksa sesi…");
+          ensureSession()
+            .then(function (session) {
+              if (!session) {
+                showLoggedOut();
+                return null;
+              }
+              return fetchUser(session.access_token).then(showLoggedIn);
+            })
+            .catch(handleProfileError);
+        } else {
+          showLoggedOut();
+        }
+      })();
+    </script>
+  </body>
+</html>
